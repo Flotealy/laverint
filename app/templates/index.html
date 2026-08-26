@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="État en direct des laveries des bâtiments U3 à U7." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <noscript>
+    <style>
+      /* Without JavaScript there is no event stream, so do not advertise a live
+         connection: the page is a server-rendered snapshot, reloadable by hand. */
+      #live-pill { display: none; }
+    </style>
+  </noscript>
+  <title>LaverINT</title>
+</head>
+
+<body class="h-full">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <span class="brand__text">
+          <span class="brand__title">Laver<span class="brand__title-accent">INT</span></span>
+          <span class="brand__sub">U3 &middot; U4 &middot; U5 &middot; U6 &middot; U7</span>
+        </span>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-pill" id="live-pill" data-state="connecting">
+          <span class="live-pill__dot" aria-hidden="true"></span>
+          <span class="live-pill__label" id="live-label">Connexion</span>
+        </div>
+        <a class="icon-button" id="refresh" href="{{ view.filters.self_href }}"
+           title="Rafraîchir" aria-label="Rafraîchir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="filterbar" id="filterbar" aria-label="Filtrer par bâtiment">
+      {% include "_tabs.html" %}
+    </nav>
+  </header>
+
+  <main id="contenu" class="page">
+    <div id="view">
+      {% include "_view.html" %}
+    </div>
+
+    <footer class="page-footer">
+      <p>
+        Données <a href="https://api.touchnpay.fr" rel="noreferrer noopener">TouchNPai</a>
+        via <code>laverint</code> &middot; actualisation automatique toutes les
+        {{ view.refresh_seconds }}&nbsp;s
+      </p>
+      <p class="page-footer__time">Rendu serveur du {{ generated_at }}</p>
+    </footer>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+
+</html>

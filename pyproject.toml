@@ -1,0 +1,15 @@
+[project]
+name = "laverie-live"
+version = "0.1.0"
+description = "Tableau de bord web temps reel de toutes les laveries INT (U3 a U7)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.141.1",
+    "jinja2>=3.1.6",
+    "laverint",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[tool.uv.sources]
+laverint = { git = "https://github.com/INT-Scripts/int-libraries", subdirectory = "packages/laverint" }

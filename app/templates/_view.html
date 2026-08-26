@@ -1,0 +1,72 @@
+{# Everything the page shows, rendered server-side and swapped in as one block.
+   `view` is built by app.views.build_view(); no formatting happens in the
+   browser. #}
+<section class="stats" aria-label="Résumé">
+  <article class="stat stat--free">
+    <p class="stat__label">Machines libres</p>
+    <p class="stat__value">{{ view.totals.free }}</p>
+    <p class="stat__hint">sur {{ view.totals.total }} lave-linge</p>
+  </article>
+  <article class="stat stat--busy">
+    <p class="stat__label">En cours</p>
+    <p class="stat__value">{{ view.totals.running }}</p>
+    <p class="stat__hint">cycles en route</p>
+  </article>
+  <article class="stat stat--info">
+    <p class="stat__label">Mise à jour</p>
+    <p class="stat__value stat__value--text">{{ view.totals.age }}</p>
+    <p class="stat__hint">{{ view.totals.reachable }}/{{ view.totals.buildings }} laveries</p>
+  </article>
+</section>
+
+<section class="buildings">
+  {% for b in view.buildings %}
+    <section class="building">
+      <header class="building__head">
+        <span class="building__code">{{ b.building }}</span>
+        <div class="building__meta">
+          {# Same sentence as laverint.cli._print_building #}
+          <h2 class="building__title">{{ b.headline }}</h2>
+          <p class="building__sub">{{ b.subtitle }}</p>
+        </div>
+        {% if b.badge %}<span class="badge badge--none">{{ b.badge }}</span>{% endif %}
+      </header>
+
+      {% if b.status == "loading" %}
+        <div class="machines skeleton">
+          <article class="machine"></article><article class="machine"></article>
+        </div>
+      {% elif not b.machines %}
+        <p class="card-note">{{ b.empty_note }}</p>
+      {% else %}
+        <div class="machines">
+          {% for m in b.machines %}
+            <article class="machine machine--{{ 'busy' if m.running else 'free' }}">
+              <div class="machine__top">
+                <span class="machine__name">{{ m.name }}</span>
+                <svg class="machine__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" />
+                  <path d="M12 3v2" />
+                </svg>
+              </div>
+              <p class="machine__state">{{ m.state_label }}</p>
+              {# laverint.cli._print_machine's wording, minus the redundant state #}
+              <p class="machine__timer">{{ m.timer }}&nbsp;</p>
+              <div class="machine__foot">
+                <span>{{ m.kind }}</span>
+                <span class="machine__price">{{ m.price_label }}</span>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <p class="building__foot"><span>{{ b.freshness }}</span></p>
+    </section>
+  {% endfor %}
+</section>
+
+{% if view.empty_message %}
+  <p class="empty">{{ view.empty_message }}</p>
+{% endif %}

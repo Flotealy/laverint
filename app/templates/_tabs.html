@@ -1,0 +1,20 @@
+{# Filter chips. Real links, so the filters work with JavaScript disabled; the
+   script intercepts them only to avoid a full reload. #}
+<div class="filterbar__scroll" role="tablist">
+  {% for tab in tabs %}
+    <a class="tab" role="tab" href="{{ tab.href }}" data-key="{{ tab.key }}"
+       aria-selected="{{ 'true' if tab.selected else 'false' }}">
+      {{ tab.label }}
+      {% if tab.loading %}
+        <span class="tab__count" data-empty="true">&middot;</span>
+      {% else %}
+        <span class="tab__count" data-empty="{{ 'true' if tab.count == 0 else 'false' }}">{{ tab.count }}</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>
+<a class="switch" href="{{ filters.toggle_free_href }}" role="switch"
+   aria-checked="{{ 'true' if filters.free_only else 'false' }}">
+  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+  <span class="switch__label">Libres</span>
+</a>
